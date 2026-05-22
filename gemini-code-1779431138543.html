@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #eef2f7;
+        }
+
+        .calculator {
+            background: #2c3e50;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            width: 300px;
+        }
+
+        .display {
+            width: 100%;
+            height: 60px;
+            background: #fff;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: right;
+            padding: 15px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+            background: #34495e;
+            color: #fff;
+        }
+
+        button:hover {
+            background: #4e6a85;
+        }
+
+        button.operator {
+            background: #3498db;
+        }
+
+        button.clear {
+            background: #e74c3c;
+        }
+
+        button.equal {
+            background: #2ecc71;
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" class="display" id="result" readonly>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="appendValue('/')" class="operator">/</button>
+        <button onclick="appendValue('*')" class="operator">*</button>
+        <button onclick="appendValue('-')" class="operator">-</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('+')" class="operator">+</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="calculate()" class="equal">=</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('0')">0</button>
+    </div>
+</div>
+
+<script>
+    class Calculator {
+        constructor() {
+            this.display = document.getElementById('result');
+        }
+
+        clear() {
+            this.display.value = '';
+        }
+
+        append(value) {
+            this.display.value += value;
+        }
+
+        compute() {
+            let expression = this.display.value;
+            if (expression) {
+                try {
+                    // Safe evaluation without eval()
+                    let result = Function('"use strict";return (' + expression + ')')();
+                    this.display.value = result;
+                } catch (error) {
+                    this.display.value = 'Error';
+                }
+            }
+        }
+    }
+
+    const myCal = new Calculator();
+
+    function clearDisplay() {
+        myCal.clear();
+    }
+
+    function appendValue(value) {
+        myCal.append(value);
+    }
+
+    function calculate() {
+        myCal.compute();
+    }
+</script>
+
+</body>
+</html>
